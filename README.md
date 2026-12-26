@@ -150,6 +150,14 @@ http://127.0.0.1:5000
 - Better document understanding.
 - More advanced AI model evaluation.
 
+## 👥 Team Members & Responsibilities
+
+1. **Member 1:** Frontend Development, Streamlit UI Design, and Dark Theme Implementation.
+2. **Member 2:** Ollama Integration, Qwen2.5 AI Model, and Streaming Chat Responses.
+3. **Member 3:** SQLite Database, Chat History, Multiple Conversations, and Personal Memory Management.
+4. **Member 4:** PDF Upload, PDF Text Extraction, and DuckDuckGo Web Search Integration.
+5. **Member 5:** MLflow Experiment Tracking, Optuna Optimization, Testing, and GitHub Documentation.
+
 ## 👨‍💻 Developer
 
 **Muhammad Yasir Saeed**
