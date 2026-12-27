@@ -1,7 +1,4 @@
-﻿import os
-from huggingface_hub import InferenceClient
-
-import sys
+﻿import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -270,8 +267,6 @@ if uploaded_pdf is not None:
 
         st.session_state.pdf_text = pdf_text[:15000]
         st.session_state.pdf_name = uploaded_pdf.name
-        st.sidebar.write("PDF TEXT LENGTH:", len(st.session_state.pdf_text))
-
         st.sidebar.success("PDF uploaded successfully!")
 
         st.sidebar.info(
@@ -496,7 +491,6 @@ if user_input:
                 + "\n\nUse these search results to answer. "
                 "Mention when information is unavailable."
             )
-        st.write("WEB SEARCH DEBUG:", web_context)
     # =================================
     # PDF CONTEXT
     # =================================
@@ -534,78 +528,46 @@ if user_input:
         answer_placeholder = st.empty()
 
         full_answer = ""
-        pending_display = ""
 
         try:
 
             response = requests.post(
-                "http://localhost:11434/api/chat",
-
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": f"Bearer {st.secrets['GROQ_API_KEY']}"},
                 json={
-                    "model": "qwen2.5:1.5b",
-                    "options": {
-                        "temperature": 0.4291
-                    },
-
+                    "model": "openai/gpt-oss-20b",
                     "messages": [
                         {
                             "role": "system",
-
                             "content": (
-                                "You are SmartMate AI, a helpful "
-                                "personal assistant. "
-
-                                "Use these saved personal memories "
-                                "when relevant:\n"
+                                "You are SmartMate AI, a helpful personal assistant. "
+                                "Use these saved personal memories when relevant:\n"
                                 + memory_context
-
-                                + "\nAlways use previous conversation "
-                                "history. Never invent personal information."
-
+                                + "\nAlways use previous conversation history. "
+                                "Never invent personal information."
                                 + pdf_context
                                 + web_context
-                            )
+                            ),
                         }
-                    ] + get_messages(chat_id)[-20:],
-
-                    "stream": True
+                    ] + get_messages(chat_id)[-10:],
+                    "stream": True,
                 },
-
                 stream=True,
-
-                timeout=(10, 300)
+                timeout=(10, 300),
             )
-
             response.raise_for_status()
 
-
-            # Stream AI response in batches
+            # Stream AI response
             for line in response.iter_lines():
-
-                if line:
-
-                    data = json.loads(line)
-
-                    chunk = data.get(
-                        "message", {}
-                    ).get("content", "")
-
-                    full_answer += chunk
-
-                    pending_display += chunk
-
-
-                    if len(pending_display) >= 40:
-
-                        answer_placeholder.markdown(
-                            full_answer + "▌"
-                        )
-
-                        pending_display = ""
-
-
-                    if data.get("done"):
-                        break
+                if not line.startswith(b"data: "):
+                    continue
+                data = line[6:]
+                if data == b"[DONE]":
+                    break
+                choices = json.loads(data).get("choices")
+                if choices:
+                    full_answer += choices[0]["delta"].get("content") or ""
+                    answer_placeholder.markdown(full_answer + "▌")
 
 
             # Display complete answer
@@ -630,7 +592,7 @@ if user_input:
         except json.JSONDecodeError:
 
             st.error(
-                "SmartMate received an invalid response from Ollama."
+                "SmartMate received an invalid response from the AI server."
             )
 
 
