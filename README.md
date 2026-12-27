@@ -158,10 +158,6 @@ http://127.0.0.1:5000
 4. **Member 4:** PDF Upload, PDF Text Extraction, and DuckDuckGo Web Search Integration.
 5. **Member 5:** MLflow Experiment Tracking, Optuna Optimization, Testing, and GitHub Documentation.
 
-## 👨‍💻 Developer
-
-**Muhammad Yasir Saeed**
-
 ## 📄 License
 
 This project is currently available for educational and portfolio purposes. A formal open-source license can be added separately.
