@@ -1,8 +1,14 @@
-﻿import sys
+﻿import os
+from huggingface_hub import InferenceClient
+
+import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-sys.path.append(str(ROOT_DIR))
+
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
 
 import streamlit as st
 import requests

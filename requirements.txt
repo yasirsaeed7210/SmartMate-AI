@@ -1,9 +1,6 @@
-
 streamlit
 requests==2.34.2
 pandas
 numpy
-mlflow==3.18.1
-optuna==5.1.0
 pypdf==7.4.2
 duckduckgo-search==8.1.1
