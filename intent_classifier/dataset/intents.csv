@@ -1,0 +1,101 @@
+﻿text,intent
+Hello,greeting
+Hi,greeting
+Hey there,greeting
+Good morning,greeting
+Good evening,greeting
+How are you,greeting
+How is it going,greeting
+Nice to meet you,greeting
+Good to see you,greeting
+Hey assistant,greeting
+Hello SmartMate,greeting
+Are you there,greeting
+Thanks for helping,greeting
+Thank you,greeting
+See you later,greeting
+Goodbye,greeting
+Have a nice day,greeting
+What's up,greeting
+Greetings,greeting
+Hi assistant,greeting
+What is artificial intelligence,general_knowledge
+Explain machine learning,general_knowledge
+What is Python,general_knowledge
+Define neural network,general_knowledge
+Explain deep learning,general_knowledge
+What is data science,general_knowledge
+How does an algorithm work,general_knowledge
+Explain computer vision,general_knowledge
+What is natural language processing,general_knowledge
+What is a database,general_knowledge
+Explain supervised learning,general_knowledge
+What is an operating system,general_knowledge
+Define cloud computing,general_knowledge
+What is a programming language,general_knowledge
+Explain robotics,general_knowledge
+What is a variable in programming,general_knowledge
+What is cybersecurity,general_knowledge
+Explain binary numbers,general_knowledge
+What is an API,general_knowledge
+How does a computer work,general_knowledge
+Search for latest AI news,web_search
+Find information about Python 3.14,web_search
+Search the internet for robotics news,web_search
+Look up machine learning tutorials,web_search
+Find recent technology updates,web_search
+Search for AI research papers,web_search
+Find websites about deep learning,web_search
+Look up the latest programming trends,web_search
+Search for information about NASA,web_search
+Find current weather information,web_search
+Search for cybersecurity news,web_search
+Look up popular Python libraries,web_search
+Find online courses about AI,web_search
+Search for recent scientific discoveries,web_search
+Find information about computer vision,web_search
+Look up current technology events,web_search
+Search for data science resources,web_search
+Find recent robotics developments,web_search
+Search for machine learning datasets,web_search
+Look up information on GitHub,web_search
+Summarize my PDF,pdf_question
+Explain this PDF,pdf_question
+What is this document about,pdf_question
+Extract key points from my PDF,pdf_question
+Find the main ideas in this document,pdf_question
+Answer questions from my uploaded PDF,pdf_question
+Give me a summary of this document,pdf_question
+Explain page two of my PDF,pdf_question
+What does this file contain,pdf_question
+Find important information in the PDF,pdf_question
+Create notes from my document,pdf_question
+Explain this chapter from my PDF,pdf_question
+List the topics in this document,pdf_question
+What is the conclusion of this PDF,pdf_question
+Find definitions in my uploaded document,pdf_question
+Compare the ideas in this PDF,pdf_question
+Explain the table in my document,pdf_question
+Extract important terms from the PDF,pdf_question
+What are the key findings in this document,pdf_question
+Answer my document related question,pdf_question
+Remember my project name,memory
+Save this information for later,memory
+Remember that I am studying AI,memory
+Store my project details,memory
+What do you remember about me,memory
+Recall my previous project,memory
+Save this preference,memory
+Remember this for next time,memory
+Keep this information in memory,memory
+What did I tell you earlier,memory
+Recall my study plan,memory
+Remember my coding preferences,memory
+Save my learning goals,memory
+Do you remember my last conversation,memory
+Keep my project information,memory
+Store my preferred programming language,memory
+Recall the details I shared,memory
+Remember this instruction,memory
+What have you saved about my work,memory
+Retrieve my saved preferences,memory
