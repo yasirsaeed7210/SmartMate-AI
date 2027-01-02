@@ -72,7 +72,7 @@ cd SmartMate-AI
 
 ### 3. Create a virtual environment
 
-```bash
+```bash 
 python -m venv venv
 ```
 
